@@ -101,13 +101,16 @@ export default function Navbar() {
         }`}
       >
         <div className="px-6 space-y-4 mt-6">
-          <WalletDisconnectButton />
-          <div className="flex items-center space-x-2">
-            <span className="text-white font-semibold">Balance:</span>
-            <span className="px-3 py-1 bg-white/20 rounded-lg text-white">
-              {balance !== null ? balance.toFixed(4) : "—"}
-            </span>
-          </div>
+          {!wallet.connected && <WalletMultiButton />}
+          {wallet.connected && <WalletDisconnectButton />}
+          {wallet.connected && (
+            <div className="flex items-center space-x-2">
+              <span className="text-white font-semibold">Balance:</span>
+              <span className="px-3 py-1 bg-white/20 rounded-lg text-white">
+                {balance !== null ? balance.toFixed(4) : "—"}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </nav>
